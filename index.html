@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pickup – missed-call booking for UK trades</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--h:225;--bg:#f5f7f4;--ink:#12201c;--mute:#51615b;--card:#fff;--line:#d8e0db;--acc:hsl(var(--h) 75% 42%);--acc-ink:#fff;--bub:#e4eae6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--ink:#eef3f0;--mute:#9db0a8;--card:#17221e;--line:#273831;--acc:hsl(var(--h) 90% 70%);--acc-ink:#0b1020;--bub:#233029;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--ink:#eef3f0;--mute:#9db0a8;--card:#17221e;--line:#273831;--acc:hsl(var(--h) 90% 70%);--acc-ink:#0b1020;--bub:#233029;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:18px 0 8px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.9rem;background:var(--card)}
+nav a[aria-current="page"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{display:grid;gap:32px;padding:32px 0 56px;align-items:center}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.06;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:1.1rem;max-width:34em;margin:0 0 24px}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);padding:14px 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;max-width:340px;width:100%;justify-self:center}
+.meta{font-size:.8rem;color:var(--mute);text-align:center;margin-bottom:12px}
+.b{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%;font-size:.95rem}
+.in{background:var(--bub)}
+.out{background:var(--acc);color:var(--acc-ink);margin-left:auto}
+.miss{border:1px dashed var(--line);color:var(--mute);text-align:center;max-width:100%;font-size:.85rem}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin:0 0 20px;letter-spacing:-.01em}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink);text-decoration:none;display:block}
+a.box:hover{border-color:var(--acc)}
+.box h3{margin:0 0 8px;font-size:1.1rem}
+.box p{margin:0;color:var(--mute)}
+.price{font-size:2.2rem;font-weight:800;margin:6px 0}
+.price small{font-size:1rem;font-weight:400;color:var(--mute)}
+ul{padding-left:18px;margin:12px 0 0;color:var(--mute)}
+.guar{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:22px;font-size:1.1rem}
+footer{padding:32px 0 48px;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#">Pickup</a><nav id="nav" aria-label="Trades"></nav></header>
+<main id="app"></main>
+<footer>Pickup · hello@YOURDOMAIN.co.uk · <a href="#privacy" style="color:var(--mute)">Privacy policy</a><br>Texts include an opt-out. Your customers’ numbers are never sold or shared.</footer>
+</div>
+<script>
+var T={
+plumbers:{h:210,n:"Plumbers",t:"plumber",biz:"Dave’s Plumbing",
+head:"You’re under a sink. A customer’s ringing someone else.",
+lead:"Pickup texts every missed caller back in seconds, finds out if it’s a burst pipe or a dripping tap, and books the right slot.",
+miss:"Missed call, Dave’s Plumbing",
+chat:[["o","Sorry we missed you, this is Dave’s Plumbing. What’s the problem?"],["i","Boiler’s stopped, no heating"],["o","Sorry to hear that. Any leaks or water coming through?"],["i","No leaks"],["o","Booked: tomorrow 9–11 am. Dave will confirm by text."]],
+f:[["Emergency routing","Burst pipe or leak? The caller’s details go straight to your mobile as an urgent alert."],["Job triage","Boiler, leak, bathroom or quote. Each gets the right questions before you call back."],["Review requests","Happy customers get a Google review link the day after the job."]],
+q:[["Can it handle out-of-hours calls?","Yes. It texts back at 2 am and flags real emergencies to you."],["What about Gas Safe jobs?","It collects the details only. You decide what to quote and when."]]},
+electricians:{h:38,n:"Electricians",t:"electrician",biz:"Sparks Electrical",
+head:"Up a ladder with live wires? Don’t answer. Pickup will.",
+lead:"Missed callers get a text straight away. Pickup asks whether it’s a fault, a new install or a quote, and books the visit.",
+miss:"Missed call, Sparks Electrical",
+chat:[["o","Sorry we missed you, this is Sparks Electrical. What do you need?"],["i","Fuse board keeps tripping"],["o","Is anything burning-smelling or sparking right now?"],["i","No, just tripping"],["o","Thanks. Booked: Thursday 1–3 pm for a fault check."]],
+f:[["Safety first","If someone mentions sparking or burning, the message goes to you immediately and the caller is told to switch off at the mains."],["Quote capture","Rewires, EV chargers and extra sockets: photos and details collected before you visit."],["Certificate follow-up","A friendly nudge after the job asks for a review once the paperwork is done."]],
+q:[["Does it quote prices?","No. It books visits and gathers details. You keep control of pricing."],["Will it work with Part P jobs?","It only collects information. You handle compliance."]]},
+roofers:{h:12,n:"Roofers",t:"roofer",biz:"Summit Roofing",
+head:"Storm hits, phones go mad, and you can’t answer from a roof.",
+lead:"Pickup replies to every missed call, collects photos of the damage and books surveys while you finish the job in front of you.",
+miss:"Missed call, Summit Roofing",
+chat:[["o","Sorry we missed you, this is Summit Roofing. What’s going on with the roof?"],["i","Slates came off in the wind, leaking"],["o","Can you send a photo? Is water coming inside now?"],["i","Yes in the bedroom"],["o","Thanks, flagged as urgent. We’ll ring you within the hour."]],
+f:[["Storm mode","After bad weather, every caller is tagged by urgency so you ring the leaks first."],["Photo requests","Customers send pictures of the damage, so you arrive knowing what you need."],["Quote chasing","Open quotes get a polite follow-up after 3 and 7 days."]],
+q:[["Can it tell the difference between a leak and a quote?","It asks, then sorts them for you."],["Does it replace my phone?","No. It only picks up the calls you miss."]]},
+dentists:{h:172,n:"Dentists",t:"dental practice",biz:"Oakfield Dental",
+head:"Your front desk can’t answer every call. Pickup answers the rest.",
+lead:"Patients who ring while the desk is busy get a friendly text, a booking link and the right questions for new patient, check-up or pain.",
+miss:"Missed call, Oakfield Dental",
+chat:[["o","Hi, sorry we missed you. This is Oakfield Dental. Are you a new or existing patient?"],["i","New, and I have toothache"],["o","Sorry to hear that. We hold emergency slots daily. Does 4 pm today work?"],["i","Yes please"],["o","Booked for 4 pm. We’ll text you the address."]],
+f:[["New patient intake","Collects name, contact preference and reason for visit before they arrive."],["Appointment reminders","Text reminders cut no-shows and fill gaps in the diary."],["Recall nudges","Patients due a check-up get a polite message with a booking link."]],
+q:[["Is patient data safe?","Only contact details and reason for visit are stored, and never clinical records."],["Does it give clinical advice?","Never. It books and routes, and the dentist decides."]]},
+salons:{h:320,n:"Salons",t:"salon",biz:"Studio Nine Hair",
+head:"Hands in a client’s hair, phone ringing. Let Pickup book it.",
+lead:"Missed callers get a text with your services and free slots, so the booking is made before they try the salon down the road.",
+miss:"Missed call, Studio Nine Hair",
+chat:[["o","Hi! Sorry we missed you. This is Studio Nine. What are you after?"],["i","Cut and colour this Saturday"],["o","We have 10:30 or 2 pm with Jess. Which suits?"],["i","10:30"],["o","Booked. We’ll text a reminder the day before."]],
+f:[["Stylist matching","Books with the right stylist for the service and length of time needed."],["Reminders","A text the day before cuts no-shows."],["Rebooking nudges","Clients due a trim get a gentle ‘time for a refresh?’ message."]],
+q:[["Does it take deposits?","It can send a deposit link for colour services if you want one."],["Can it handle waiting lists?","Yes. Cancelled slots can be offered to the next person."]]},
+cleaners:{h:150,n:"Cleaners",t:"cleaning business",biz:"Bright Home Cleaning",
+head:"Out cleaning someone’s kitchen? Your next customer is waiting.",
+lead:"Pickup texts missed callers, collects the property size and frequency, and books a quote visit or first clean.",
+miss:"Missed call, Bright Home Cleaning",
+chat:[["o","Sorry we missed you, this is Bright Home Cleaning. What do you need?"],["i","Weekly clean, 3 bed house"],["o","Lovely. What’s your postcode so we can check we cover you?"],["i","M20 4AB"],["o","We do. First clean Friday 10 am? Rate is confirmed on the day."]],
+f:[["Area check","Postcodes outside your area get a polite reply, saving you the call."],["Recurring bookings","Weekly and fortnightly customers are set up from the first message."],["Review requests","Happy customers get a review link after the first clean."]],
+q:[["Can it handle one-off deep cleans?","Yes. It asks the questions you’d ask and passes them to you."],["Does it quote?","It collects room counts and frequency. You send the price."]]}
+};
+var order=["plumbers","electricians","roofers","dentists","salons","cleaners"];
+var mail="mailto:hello@YOURDOMAIN.co.uk?subject=";
+function nav(cur){return order.map(function(k){return '<a href="#'+k+'"'+(k===cur?' aria-current="page"':'')+'>'+T[k].n+'</a>'}).join("")}
+function price(){return '<section><h2>Pricing</h2><div class="grid two"><div class="box"><h3>Setup</h3><div class="price">£395 <small>one-off</small></div><ul><li>Built around your business and services</li><li>Live within 5 working days</li><li>Your own number and wording</li></ul></div><div class="box"><h3>Monthly</h3><div class="price">£197 <small>per month</small></div><ul><li>Missed-call texts, booking and follow-ups</li><li>Review requests</li><li>Monthly report of enquiries recovered</li><li>Cancel any time</li></ul></div></div></section>'}
+function home(){
+document.title="Pickup – missed-call booking for UK trades";
+document.documentElement.style.setProperty("--h",225);
+return '<div class="hero"><div><h1>Every missed call is a job someone else wins.</h1><p class="lead">Pickup texts missed callers back in seconds, asks the right questions for your trade and books the job. Pick yours below.</p><a class="btn" href="'+mail+'Free%20Pickup%20trial">Start a free 14-day trial</a></div></div><section><h2>Built for your trade</h2><div class="grid three">'+order.map(function(k){return '<a class="box" href="#'+k+'"><h3>'+T[k].n+'</h3><p>'+T[k].head+'</p></a>'}).join("")+'</div></section>'+price()}
+function trade(k){
+var d=T[k];
+document.title="Pickup for "+d.n+" – missed-call booking";
+document.documentElement.style.setProperty("--h",d.h);
+var chat='<div class="meta">Tuesday, 2:14 pm</div><div class="b miss">'+d.miss+'</div>'+d.chat.map(function(m){return '<div class="b '+(m[0]==="o"?"out":"in")+'">'+m[1]+'</div>'}).join("");
+return '<div class="hero"><div><h1>'+d.head+'</h1><p class="lead">'+d.lead+'</p><a class="btn" href="'+mail+'Free%20Pickup%20trial%20-%20'+d.n+'">Start a free 14-day trial</a></div><div class="phone" aria-label="Example text conversation">'+chat+'</div></div>'
++'<section><h2>What Pickup does for '+d.n.toLowerCase()+'</h2><div class="grid three">'+d.f.map(function(f){return '<div class="box"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>'}).join("")+'</div></section>'
++'<section><div class="guar"><strong>Our guarantee:</strong> if Pickup doesn’t recover at least 3 enquiries for your '+d.t+' in the first 30 days, your second month is free.</div></section>'
++price()
++'<section><h2>Questions</h2><div class="grid two">'+d.q.map(function(q){return '<div class="box"><h3>'+q[0]+'</h3><p>'+q[1]+'</p></div>'}).join("")+'</div></section>'}
+function privacy(){
+document.title="Privacy policy – Pickup";
+document.documentElement.style.setProperty("--h",225);
+return '<section style="border-top:0;max-width:680px"><h1>Privacy policy</h1><p>Last updated 29 November 2026.</p>'
++'<h2>Who we are</h2><p>Pickup is run by [YOUR FULL NAME / BUSINESS NAME], [YOUR ADDRESS], and is the data controller for information collected through this website and when you contact us. Email: hello@YOURDOMAIN.co.uk. ICO registration number: [YOUR ICO NUMBER].</p>'
++'<h2>Information about our customers and enquirers</h2><p>If you email us or start a trial, we collect your name, business name, email address, phone number and the details you send us. We use it to reply, set up and run the service, take payment and keep records. Our legal basis is performing a contract or taking steps you ask for before one, and our legitimate interest in running our business. We keep it for as long as you are a customer and for 6 years afterwards for accounting purposes, or for 12 months if you never become a customer.</p>'
++'<h2>Information about people who call our customers</h2><p>When someone calls a business that uses Pickup and the call is missed, we send them a text on that business’s behalf. In this case the business is the data controller and we process the data for them. We handle the caller’s phone number, the text conversation and any booking details they give us, such as their name, address and the job they need. This is kept for 12 months unless the business asks us to delete it sooner. Every first text includes a way to opt out: reply STOP and we will not message that number again.</p>'
++'<h2>Who we share data with</h2><p>We use trusted services to run Pickup: a text messaging provider, an automation platform, a booking tool and an email provider. They only process data on our instructions. Some are based outside the UK, in which case we rely on approved safeguards such as the UK International Data Transfer Agreement or an adequacy decision. We never sell personal data or use it for advertising.</p>'
++'<h2>Cookies and fonts</h2><p>This website does not use cookies or analytics. It loads fonts from Google Fonts, so Google receives your IP address when the page loads.</p>'
++'<h2>Your rights</h2><p>You can ask us to give you a copy of your data, correct it, delete it, restrict or object to how we use it, or move it to another provider. Email hello@YOURDOMAIN.co.uk and we will reply within one month. If you are unhappy with how we handle your data, you can complain to the Information Commissioner’s Office at ico.org.uk or on 0303 123 1113.</p>'
++'<h2>Changes</h2><p>We will update this page if we change how we use data and change the date at the top.</p></section>'}
+function route(){
+var k=location.hash.replace("#","");
+var ok=T.hasOwnProperty(k);
+document.getElementById("nav").innerHTML=nav(ok?k:"");
+document.getElementById("app").innerHTML=ok?trade(k):(k==="privacy"?privacy():home());
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
